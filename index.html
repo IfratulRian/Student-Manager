@@ -221,6 +221,8 @@ footer{margin-top:5rem;background:linear-gradient(180deg,transparent,color-mix(i
 :root[data-theme=light][data-accent=violet]{--accent:#6d28d9;--accent-2:#c026d3}
 :root[data-theme=dark][data-accent=sunset]{--accent:#fdba74;--accent-2:#fda4af}
 :root[data-theme=light][data-accent=sunset]{--accent:#c2410c;--accent-2:#be123c}
+:root[data-theme=dark][data-accent=black]{--accent:#e5e7eb;--accent-2:#9ca3af;--accent-ink:#111827}
+:root[data-theme=light][data-accent=black]{--accent:#111827;--accent-2:#374151;--accent-ink:#fff}
 .swatches{display:flex;gap:7px;align-items:center;margin-right:.4rem}
 .sw{width:22px;height:22px;border-radius:50%;border:2px solid transparent;background:linear-gradient(135deg,var(--a),var(--b));cursor:pointer;padding:0;box-shadow:0 0 0 1px var(--line);transition:transform .15s}
 .sw:hover{transform:scale(1.12)}
@@ -276,7 +278,7 @@ footer .wrap{display:block}
   <div class="nav-links">
     <a class="btn hide-sm" href="#drive"><i class="fa-brands fa-google-drive"></i> Live folders</a>
     <a class="btn hide-sm" href="#materials"><i class="fa-solid fa-book-open"></i> Materials</a>
-    <div class="swatches" role="group" aria-label="Accent color"><button class="sw" data-acc="ocean" style="--a:#7dd3fc;--b:#a5b4fc" aria-label="Ocean color"></button><button class="sw" data-acc="emerald" style="--a:#6ee7b7;--b:#67e8f9" aria-label="Emerald color"></button><button class="sw" data-acc="violet" style="--a:#c4b5fd;--b:#f0abfc" aria-label="Violet color"></button><button class="sw" data-acc="sunset" style="--a:#fdba74;--b:#fda4af" aria-label="Sunset color"></button></div>
+    <div class="swatches" role="group" aria-label="Accent color"><button class="sw" data-acc="ocean" style="--a:#7dd3fc;--b:#a5b4fc" aria-label="Ocean color"></button><button class="sw" data-acc="emerald" style="--a:#6ee7b7;--b:#67e8f9" aria-label="Emerald color"></button><button class="sw" data-acc="violet" style="--a:#c4b5fd;--b:#f0abfc" aria-label="Violet color"></button><button class="sw" data-acc="sunset" style="--a:#fdba74;--b:#fda4af" aria-label="Sunset color"></button><button class="sw" data-acc="black" style="--a:#111827;--b:#000000" aria-label="Black color"></button></div>
     <button class="btn icon" id="theme" aria-label="Toggle light and dark theme"><i class="fa-solid fa-moon"></i></button>
   </div>
 </div></nav>
