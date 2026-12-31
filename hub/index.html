@@ -200,28 +200,6 @@
       .sec-head h2 { font-family: "Inter", sans-serif; font-size: 21px; font-weight: 700; margin: 0; letter-spacing: -.01em; }
       .sec-head .hint { color: var(--ink-3); font-size: 13px; }
 
-      /* Deadlines */
-      .dl-list { display: grid; gap: 10px; }
-      .dl {
-        background: linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 55%, var(--surface)), var(--surface)); border: 1px solid var(--line); border-radius: 16px;
-        padding: 14px 17px; box-shadow: var(--shadow);
-        display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: start;
-      }
-      .dl.past { opacity: .55; }
-      .dl h3 { margin: 0; font-size: 15.5px; font-weight: 700; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-      .dl .type {
-        font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
-        background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2);
-        padding: 2px 8px; border-radius: 999px;
-      }
-      .dl p { margin: 2px 0 0; color: var(--ink-2); font-size: 14px; grid-column: 1 / -1; }
-      .dl .when { text-align: right; }
-      .dl .when .d { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600; display: block; }
-      .dl .when .left { font-size: 12.5px; font-weight: 700; color: var(--green); }
-      .dl .when .left.hot { color: var(--red); }
-      .dl .when .left.warm { color: var(--amber); }
-      .dl .when .left.gone { color: var(--ink-3); font-weight: 500; }
-
       /* Resources */
       .portal-card {
         display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
@@ -266,20 +244,6 @@
       }
       .res .open-btn:hover { filter: brightness(1.12); }
 
-      /* Members */
-      .member-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
-      .member { background: linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 55%, var(--surface)), var(--surface)); border: 1px solid var(--line); border-radius: 16px; padding: 15px 17px; box-shadow: var(--shadow); display: flex; gap: 13px; }
-      .avatar {
-        width: 42px; height: 42px; border-radius: 50%; flex: none;
-        background: var(--green-soft); color: var(--green);
-        display: flex; align-items: center; justify-content: center;
-        font-family: "Inter", sans-serif; font-weight: 700; font-size: 15px;
-      }
-      .member h3 { margin: 0; font-size: 15px; font-weight: 700; }
-      .member .id { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-3); }
-      .member .role { font-size: 12.5px; font-weight: 700; color: var(--green); margin-top: 1px; }
-      .member p { margin: 3px 0 0; color: var(--ink-2); font-size: 13.5px; }
-
       /* States */
       .state {
         background: var(--surface); border: 1px dashed var(--line); border-radius: 16px;
@@ -311,7 +275,7 @@
           <div class="hero-top">
             <div>
               <h1>Student Manager Hub</h1>
-              <p class="sub"><b>DIU CSE · Batch 252 · Section 69_G</b> — courses, deadlines, resources and people in one place.</p>
+              <p class="sub"><b>DIU CSE · Batch 252 · Section 69_G</b> — courses, notices, routine, deadlines and resources.</p>
             </div>
             <div class="hero-actions">
               <button class="refresh-btn" id="refreshBtn" type="button"><span class="spin" aria-hidden="true">↻</span> Refresh</button>
@@ -326,9 +290,10 @@
         <nav class="menu-panel" id="menuPanel" aria-label="Main menu" hidden>
           <div class="menu-label">Pages</div>
           <button type="button" data-page-link="home">Home</button>
+          <button type="button" data-page-link="notices">Important notices</button>
+          <button type="button" data-page-link="routine">Class routine</button>
           <button type="button" data-page-link="deadlines">Deadlines &amp; exams</button>
           <button type="button" data-page-link="resources">Resources</button>
-          <button type="button" data-page-link="members">People</button>
           <div class="menu-label">Courses</div>
           <a href="../index.html?course=CSE223">CSE223 · Digital Logic Design</a>
           <a href="../index.html?course=CSE225">CSE225 · Data Communication</a>
@@ -362,9 +327,16 @@
         </section>
       </main>
 
+      <section id="notices" data-page="notices" hidden>
+        <div class="sec-head"><h2>Important Notices</h2></div>
+      </section>
+
+      <section id="routine" data-page="routine" hidden>
+        <div class="sec-head"><h2>Class Routine</h2></div>
+      </section>
+
       <section id="deadlines" data-page="deadlines" hidden>
-        <div class="sec-head"><h2>Deadlines &amp; Exams</h2><span class="hint" id="deadlineCount"></span></div>
-        <div id="deadlineBody"><div class="skeleton"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
+        <div class="sec-head"><h2>Deadlines &amp; Exams</h2></div>
       </section>
 
       <section id="resources" data-page="resources" hidden>
@@ -379,11 +351,6 @@
         <div id="resourceBody"><div class="skeleton"><div class="skel"></div><div class="skel"></div></div></div>
       </section>
 
-      <section id="members" data-page="members" hidden>
-        <div class="sec-head"><h2>People</h2><span class="hint" id="memberCount"></span></div>
-        <div id="memberBody"><div class="skeleton"><div class="skel"></div><div class="skel"></div></div></div>
-      </section>
-
       <footer>
         <span>All data lives in the Google Sheet <b>“CSE 69_G Hub Data”</b> — edit the Sheet and this page updates for everyone.</span>
         <a href="https://docs.google.com/spreadsheets/d/1Icy0A_OnpMQ5SUVISbCXF4c8yeWXgTUUJ60J3qpHHoQ/edit" target="_blank" rel="noopener">Open the Sheet ↗</a>
@@ -392,7 +359,7 @@
 
     <script>
       var SHEET_ID = "1Icy0A_OnpMQ5SUVISbCXF4c8yeWXgTUUJ60J3qpHHoQ";
-      var TABS = ["Deadlines", "Resources", "Members"];
+      var TABS = ["Resources"];
       var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
       function setTheme(theme) {
@@ -461,56 +428,12 @@
         });
       }
 
-      function parseDate(s) {
-        if (!s) return null;
-        var m = String(s).match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-        if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
-        var d = new Date(s);
-        return isNaN(d.getTime()) ? null : d;
-      }
       function fmtDate(d) {
         if (!d) return "";
         return d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear();
       }
-      function fmtDayShort(d) {
-        return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getDay()];
-      }
-      function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
-      function daysBetween(a, b) { return Math.round((startOfDay(b) - startOfDay(a)) / 86400000); }
-      function leftLabel(days) {
-        if (days < 0) return { text: Math.abs(days) + (Math.abs(days) === 1 ? " day ago" : " days ago"), cls: "gone" };
-        if (days === 0) return { text: "Today", cls: "hot" };
-        if (days === 1) return { text: "Tomorrow", cls: "hot" };
-        if (days <= 3) return { text: "In " + days + " days", cls: "warm" };
-        return { text: "In " + days + " days", cls: "" };
-      }
 
-      var state = { Deadlines: null, Resources: null, Members: null, errors: {} };
-
-      function renderDeadlines() {
-        var body = document.getElementById("deadlineBody");
-        var rows = state.Deadlines;
-        if (!rows) { body.innerHTML = errorBox("Deadlines"); return; }
-        var now = new Date();
-        var upcoming = rows.filter(function (r) { var d = parseDate(r.Date); return d && daysBetween(now, d) >= 0; }).length;
-        document.getElementById("deadlineCount").textContent = upcoming + " upcoming · " + rows.length + " total";
-        if (!rows.length) { body.innerHTML = emptyBox("No deadlines yet. Add rows to the Deadlines tab of the Sheet."); return; }
-        var sorted = rows.slice().sort(function (a, b) {
-          var da = parseDate(a.Date), db = parseDate(b.Date);
-          if (da && db) return da - db;
-          return 0;
-        });
-        body.innerHTML = '<div class="dl-list">' + sorted.map(function (r) {
-          var d = parseDate(r.Date);
-          var days = d ? daysBetween(now, d) : null;
-          var left = days === null ? { text: "", cls: "gone" } : leftLabel(days);
-          return '<article class="dl' + (days !== null && days < 0 ? " past" : "") + '">' +
-            '<h3>' + esc(r.Title) + (r.Type ? ' <span class="type">' + esc(r.Type) + '</span>' : "") + '</h3>' +
-            '<div class="when"><span class="d">' + esc(d ? fmtDayShort(d) + ", " + fmtDate(d) : (r.Date || "")) + '</span>' +
-            '<span class="left ' + left.cls + '">' + esc(left.text) + '</span></div>' +
-            (r.Details ? '<p>' + esc(r.Details) + '</p>' : "") + '</article>';
-        }).join("") + "</div>";
-      }
+      var state = { Resources: null };
 
       function renderResources() {
         var body = document.getElementById("resourceBody");
@@ -528,33 +451,16 @@
         }).join("") + "</div>";
       }
 
-      function initials(name) {
-        return String(name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0].toUpperCase(); }).join("");
-      }
-      function renderMembers() {
-        var body = document.getElementById("memberBody");
-        var rows = state.Members;
-        if (!rows) { body.innerHTML = errorBox("Members"); return; }
-        document.getElementById("memberCount").textContent = rows.length + (rows.length === 1 ? " person" : " people");
-        if (!rows.length) { body.innerHTML = emptyBox("No members yet. Add rows to the Members tab of the Sheet."); return; }
-        body.innerHTML = '<div class="member-list">' + rows.map(function (m) {
-          return '<article class="member"><div class="avatar" aria-hidden="true">' + esc(initials(m.Name)) + '</div><div>' +
-            '<h3>' + esc(m.Name) + (m.ID && m.ID !== "-" ? ' <span class="id">' + esc(m.ID) + '</span>' : "") + '</h3>' +
-            (m.Role ? '<div class="role">' + esc(m.Role) + '</div>' : "") +
-            (m.Note ? '<p>' + esc(m.Note) + '</p>' : "") + '</div></article>';
-        }).join("") + "</div>";
-      }
-
       function emptyBox(msg) { return '<div class="state">' + esc(msg) + "</div>"; }
       function errorBox(tab) {
         return '<div class="state">Could not load the <b>' + esc(tab) + '</b> tab from the Sheet. Check your connection, or that the Sheet is still shared as “Anyone with the link can view”.' +
           '<br><button class="retry" type="button" onclick="loadAll()">Try again</button></div>';
       }
 
-      function renderAll() { renderDeadlines(); renderResources(); renderMembers(); }
+      function renderAll() { renderResources(); }
 
       function showPage(page, updateHash) {
-        var known = ["home", "deadlines", "resources", "members"];
+        var known = ["home", "notices", "routine", "deadlines", "resources"];
         if (known.indexOf(page) < 0) page = "home";
         document.querySelectorAll("[data-page]").forEach(function (view) {
           view.hidden = view.dataset.page !== page;
