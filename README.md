@@ -1,6 +1,6 @@
 # 🎓 Student Manager
 
-A dynamic, real-time auto-updating academic course portal built for the students of **Department of CSE, Daffodil International University (Section 68_F)**. 
+A dynamic, real-time auto-updating academic course portal built for the students of **Department of CSE, Daffodil International University (Section 69_G)**. 
 
 This portal organizes and fetches course-related PDFs, slides, and materials directly from Google Drive without requiring any API keys or backend servers.
 
@@ -12,7 +12,7 @@ This portal organizes and fetches course-related PDFs, slides, and materials dir
 
 * **Real-Time Google Drive Sync:** Files uploaded, deleted, or renamed in the designated Google Drive folders automatically sync to the website in real-time.
 * **No API Key Required:** Utilizes Google Drive's embedded folder view for seamless and secure public access.
-* **Categorized Courses:** Materials are neatly organized into Fall 26 specific courses:
+* **Categorized Courses:** Materials are neatly organized by course:
   * CSE223 (Digital Logic Design)
   * CSE225 (Data Communication)
   * CSE227 (Systems Analysis and Design)
