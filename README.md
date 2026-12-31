@@ -4,7 +4,7 @@ A dynamic, real-time auto-updating academic course portal built for the students
 
 This portal organizes and fetches course-related PDFs, slides, and materials directly from Google Drive without requiring any API keys or backend servers.
 
-🔗 **Website:** [Open Student Manager](./index.html)
+🔗 **Live Website:** [Open Student Manager](https://ifratulrian.github.io/Student-Manager/)
 
 ---
 
