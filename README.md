@@ -11,6 +11,7 @@ This portal organizes and fetches course-related PDFs, slides, and materials dir
 ## 🚀 Key Features
 
 * **Dashboard Home:** See all five courses in one place.
+* **Separate Hub Pages:** Home, notices, routine, deadlines and resources each have their own HTML file under `hub/`; shared styles and behavior live in `hub/hub.css` and `hub/hub.js`.
 * **Course-specific Materials:** Choose a course to browse only its files; use the hamburger menu to switch between notices, routine, deadlines and resources. Notices, routine, and deadlines are blank until next-semester updates; resources remain available.
 * **GitHub Pages:** Changes pushed to `main` are deployed automatically.
 * **Real-Time Google Drive Sync:** Files uploaded, deleted, or renamed in the designated Google Drive folders automatically sync to the website in real-time.
@@ -28,7 +29,7 @@ This portal organizes and fetches course-related PDFs, slides, and materials dir
 
 ## 🛠️ How It Works
 
-The website is a static Single Page Application (SPA) built purely with HTML, CSS, and JavaScript. 
+The site is static and uses HTML, CSS and JavaScript. The student hub is split into separate pages under `hub/`, with shared styles and behavior in `hub/hub.css` and `hub/hub.js`; the course portal remains at the root.
 1. It uses `iframe` embedding to display live Google Drive folders.
 2. Hardcoded quick-access cards provide immediate links to important syllabus files, reference books, and previous semester questions.
 3. Hosted entirely on **GitHub Pages**.

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#060a14" />
+    <link rel="icon" href="data:," />
+    <title>Student Manager · Resources</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="hub.css" />
+  </head>
+  <body>
+    <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
+    <canvas class="net" id="net" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <header class="hero">
+        <div class="hero-inner">
+          <div class="hero-top">
+            <div>
+              <h1>Student Manager Hub</h1>
+              <p class="sub"><b>DIU CSE · Batch 252 · Section 69_G</b> — your courses and semester updates.</p>
+            </div>
+            <div class="hero-actions">
+              <button class="menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open navigation menu">☰ Menu</button>
+            </div>
+          </div>
+          <div class="hero-meta">
+            <span>Today: <span class="today" id="todayLabel">—</span></span>
+          </div>
+        </div>
+        <nav class="menu-panel" id="menuPanel" aria-label="Main menu" hidden>
+          <div class="menu-label">Pages</div>
+          <a href="home.html">Home</a>
+          <a href="notice.html">Important notices</a>
+          <a href="routine.html">Class routine</a>
+          <a href="deadlines.html">Deadlines &amp; exams</a>
+          <a href="resources.html" aria-current="page">Resources</a>
+          <div class="menu-label">Courses</div>
+          <a href="../index.html?course=CSE223">CSE223 · Digital Logic Design</a>
+          <a href="../index.html?course=CSE225">CSE225 · Data Communication</a>
+          <a href="../index.html?course=CSE227">CSE227 · Systems Analysis and Design</a>
+          <a href="../index.html?course=CSE228">CSE228 · Theory of Computation</a>
+          <a href="../index.html?course=CSE224">CSE224 · Digital Logic Design Lab</a>
+          <div class="menu-label">Appearance</div>
+          <div class="theme-choices" role="group" aria-label="Appearance">
+            <button class="theme-choice" type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+            <button class="theme-choice" type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <section>
+          <div class="sec-head">
+            <h2>Resource Library</h2>
+            <div class="resource-tools">
+              <span class="hint" id="resourceCount"></span>
+              <button class="refresh-btn" id="refreshBtn" type="button"><span class="spin" aria-hidden="true">↻</span> Refresh</button>
+            </div>
+          </div>
+          <p class="sheet-status" id="updatedLabel">Loading data from the section Sheet…</p>
+          <div class="portal-card">
+            <div class="portal-text">
+              <h3>All Study Materials</h3>
+              <p>The full materials library for every course — browse all slides, notes and files in one place, with search.</p>
+            </div>
+            <a class="portal-btn" href="../index.html?course=all">Open All Study Materials ↗</a>
+          </div>
+          <div id="resourceBody"><div class="skeleton"><div class="skel"></div><div class="skel"></div></div></div>
+        </section>
+      </main>
+
+      <footer>
+        <span>All data lives in the Google Sheet <b>“CSE 69_G Hub Data”</b>.</span>
+        <a href="https://docs.google.com/spreadsheets/d/1Icy0A_OnpMQ5SUVISbCXF4c8yeWXgTUUJ60J3qpHHoQ/edit" target="_blank" rel="noopener">Open the Sheet ↗</a>
+      </footer>
+    </div>
+    <script src="hub.js"></script>
+  </body>
+</html>
