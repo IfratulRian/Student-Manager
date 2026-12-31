@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark" data-accent="emerald">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -41,6 +41,8 @@
         --ink-2: #5b6b82;
         --ink-3: #758197;
         --line: rgba(15, 23, 42, .11);
+        --accent: #047857;
+        --accent-2: #0e7490;
         --accent-ink: #fff;
         --amber: #b45309;
         --amber-soft: #fdf0dd;
@@ -48,16 +50,6 @@
         --red-soft: #fbe7e5;
         --shadow: 0 22px 44px -28px rgba(30, 41, 59, .35);
       }
-      :root[data-theme="dark"][data-accent="ocean"] { --accent: #7dd3fc; --accent-2: #a5b4fc; }
-      :root[data-theme="light"][data-accent="ocean"] { --accent: #0369a1; --accent-2: #4f46e5; }
-      :root[data-theme="dark"][data-accent="emerald"] { --accent: #6ee7b7; --accent-2: #67e8f9; }
-      :root[data-theme="light"][data-accent="emerald"] { --accent: #047857; --accent-2: #0e7490; }
-      :root[data-theme="dark"][data-accent="violet"] { --accent: #c4b5fd; --accent-2: #f0abfc; }
-      :root[data-theme="light"][data-accent="violet"] { --accent: #6d28d9; --accent-2: #c026d3; }
-      :root[data-theme="dark"][data-accent="sunset"] { --accent: #fdba74; --accent-2: #fda4af; }
-      :root[data-theme="light"][data-accent="sunset"] { --accent: #c2410c; --accent-2: #be123c; }
-      :root[data-theme="dark"][data-accent="black"] { --accent: #e5e7eb; --accent-2: #9ca3af; --accent-ink: #111827; }
-      :root[data-theme="light"][data-accent="black"] { --accent: #111827; --accent-2: #374151; --accent-ink: #fff; }
       * { box-sizing: border-box; }
       [hidden] { display: none !important; }
       html { scroll-behavior: smooth; }
@@ -160,19 +152,12 @@
       }
       .menu-panel button:hover, .menu-panel a:hover { background: var(--surface-2); color: var(--green); }
       .menu-label { padding: 8px 12px 4px; color: var(--ink-3); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
-      .menu-theme { padding: 4px 12px 8px; }
-      .theme-swatches { display: flex; gap: 9px; }
-      .menu-panel .theme-swatches button {
-        display: inline-flex; width: 24px; height: 24px; padding: 0; border-radius: 50%;
-        border: 2px solid var(--surface); outline: 1px solid var(--line);
+      .theme-choices { display: flex; gap: 8px; }
+      .menu-panel .theme-choice {
+        flex: 1; width: auto; padding: 8px 12px; border: 1px solid var(--line);
+        background: var(--surface-2); text-align: center;
       }
-      .menu-panel .theme-swatches button[aria-pressed="true"] { outline: 2px solid var(--ink); }
-      .theme-swatch[data-accent="ocean"] { background: linear-gradient(135deg, #7dd3fc 0 50%, #a5b4fc 50%); }
-      .theme-swatch[data-accent="emerald"] { background: linear-gradient(135deg, #6ee7b7 0 50%, #67e8f9 50%); }
-      .theme-swatch[data-accent="violet"] { background: linear-gradient(135deg, #c4b5fd 0 50%, #f0abfc 50%); }
-      .theme-swatch[data-accent="sunset"] { background: linear-gradient(135deg, #fdba74 0 50%, #fda4af 50%); }
-      .theme-swatch[data-accent="black"] { background: linear-gradient(135deg, #e5e7eb 0 50%, #9ca3af 50%); }
-      .menu-panel .theme-toggle { margin-top: 10px; border: 1px solid var(--line); background: var(--surface-2); }
+      .menu-panel .theme-choice[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 
       .home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 12px; }
       .course-card {
@@ -316,15 +301,9 @@
           <a href="../index.html?course=CSE228">CSE228 · Theory of Computation</a>
           <a href="../index.html?course=CSE224">CSE224 · Digital Logic Design Lab</a>
           <div class="menu-label">Appearance</div>
-          <div class="menu-theme">
-            <div class="theme-swatches" role="group" aria-label="Accent color">
-              <button class="theme-swatch" type="button" data-accent="ocean" aria-label="Ocean accent" aria-pressed="false"></button>
-              <button class="theme-swatch" type="button" data-accent="emerald" aria-label="Emerald accent" aria-pressed="false"></button>
-              <button class="theme-swatch" type="button" data-accent="violet" aria-label="Violet accent" aria-pressed="false"></button>
-              <button class="theme-swatch" type="button" data-accent="sunset" aria-label="Sunset accent" aria-pressed="false"></button>
-              <button class="theme-swatch" type="button" data-accent="black" aria-label="Black accent" aria-pressed="false"></button>
-            </div>
-            <button class="theme-toggle" id="themeToggle" type="button">Switch to light theme</button>
+          <div class="theme-choices" role="group" aria-label="Appearance">
+            <button class="theme-choice" type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+            <button class="theme-choice" type="button" data-theme-choice="light" aria-pressed="false">Light</button>
           </div>
         </nav>
       </header>
@@ -383,17 +362,8 @@
         try { localStorage.setItem("theme69g", mode); } catch (e) {}
         var themeColor = document.querySelector('meta[name="theme-color"]');
         if (themeColor) themeColor.content = mode === "light" ? "#f7f6f2" : "#060a14";
-        var toggle = document.getElementById("themeToggle");
-        if (toggle) toggle.textContent = mode === "light" ? "Switch to dark theme" : "Switch to light theme";
-      }
-
-      function setAccent(accent) {
-        var valid = ["ocean", "emerald", "violet", "sunset", "black"];
-        var value = valid.indexOf(accent) >= 0 ? accent : "emerald";
-        document.documentElement.dataset.accent = value;
-        try { localStorage.setItem("acc69g", value); } catch (e) {}
-        document.querySelectorAll(".theme-swatch").forEach(function (swatch) {
-          swatch.setAttribute("aria-pressed", String(swatch.dataset.accent === value));
+        document.querySelectorAll("[data-theme-choice]").forEach(function (choice) {
+          choice.setAttribute("aria-pressed", String(choice.dataset.themeChoice === mode));
         });
       }
 
@@ -530,13 +500,11 @@
       }
 
       (function init() {
-        var savedTheme = "dark", savedAccent = "emerald";
+        var savedTheme = "dark";
         try {
           savedTheme = localStorage.getItem("theme69g") || savedTheme;
-          savedAccent = localStorage.getItem("acc69g") || savedAccent;
         } catch (e) {}
         setTheme(savedTheme);
-        setAccent(savedAccent);
         var now = new Date();
         var dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
         document.getElementById("todayLabel").textContent =
@@ -547,11 +515,8 @@
           menu.hidden = !menu.hidden;
           this.setAttribute("aria-expanded", String(!menu.hidden));
         });
-        document.getElementById("themeToggle").addEventListener("click", function () {
-          setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
-        });
-        document.querySelectorAll(".theme-swatch").forEach(function (swatch) {
-          swatch.addEventListener("click", function () { setAccent(this.dataset.accent); });
+        document.querySelectorAll("[data-theme-choice]").forEach(function (choice) {
+          choice.addEventListener("click", function () { setTheme(this.dataset.themeChoice); });
         });
         document.querySelectorAll("[data-page-link]").forEach(function (link) {
           link.addEventListener("click", function () {
