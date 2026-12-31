@@ -22,7 +22,7 @@ This portal organizes and fetches course-related PDFs, slides, and materials dir
   * CSE228 (Theory of Computation)
   * CSE224 (DLD Lab)
 * **Instant Search:** Quick live search bar to find specific files (e.g., DFD, Logic Gates, Week 3) instantly.
-* **Clean UI:** Professional dark-themed interface built with classic 'Times New Roman' typography.
+* **Shared Theme:** Dark and light modes, five accent palettes, and a pointer-reactive animated constellation background.
 
 ---
 
