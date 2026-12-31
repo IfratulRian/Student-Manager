@@ -12,6 +12,7 @@ This portal organizes and fetches course-related PDFs, slides, and materials dir
 
 * **Dashboard Home:** See all five courses and the latest important notices at a glance.
 * **Course-specific Materials:** Choose a course to browse only its files; use the hamburger menu to switch between notices, routine, deadlines, resources, and people.
+* **GitHub Pages:** Changes pushed to `main` are deployed automatically.
 * **Real-Time Google Drive Sync:** Files uploaded, deleted, or renamed in the designated Google Drive folders automatically sync to the website in real-time.
 * **No API Key Required:** Utilizes Google Drive's embedded folder view for seamless and secure public access.
 * **Categorized Courses:** Materials are neatly organized by course:
