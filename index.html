@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#0b1120"><meta property="og:title" content="Student Manager"><meta property="og:description" content="Slides, books, lab manuals and exam questions for Section 69_G, DIU."><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%236ee7b7%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%2367e8f9%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2216%22%20fill=%22url%28%23g%29%22/%3E%3Cpath%20d=%22M32%2015%2053%2026%2032%2037%2011%2026z%22%20fill=%22%2304101c%22/%3E%3Cpath%20d=%22M20%2032v8c0%203.5%205.5%206.5%2012%206.5S44%2043.5%2044%2040v-8l-12%206z%22%20fill=%22%2304101c%22%20opacity=%22.88%22/%3E%3Cpath%20d=%22M53%2026v11%22%20stroke=%22%2304101c%22%20stroke-width=%222.6%22%20stroke-linecap=%22round%22/%3E%3C/svg%3E">
 <title>Student Manager</title>
 <meta name="description" content="Slides, books, lab manuals and exam questions for Section 69_G, Daffodil International University.">
+<script>if(!new URLSearchParams(location.search).has('course'))location.replace('hub/')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -13,6 +14,7 @@
 :root{color-scheme:dark;--bg:#0b1120;--surface:#111a2e;--surface-2:#17233b;--line:#22314d;--text:#f1f5f9;--muted:#8fa0bb;--accent:#38bdf8;--accent-2:#818cf8;--accent-ink:#06121f;--glass:rgba(11,17,32,.78);--shadow:0 12px 32px -14px rgba(0,0,0,.7);--pdf:#f87171;--ppt:#fb923c;--book:#34d399;--ques:#c084fc}
 :root[data-theme=light]{color-scheme:light;--bg:#f4f7fb;--surface:#fff;--surface-2:#eef3f9;--line:#dbe4ef;--text:#0f172a;--muted:#5b6b82;--accent:#0369a1;--accent-2:#4f46e5;--accent-ink:#fff;--glass:rgba(244,247,251,.82);--shadow:0 10px 28px -16px rgba(15,23,42,.25);--pdf:#dc2626;--ppt:#ea580c;--book:#059669;--ques:#9333ea}
 *{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:150px}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top,0)}
 a{color:inherit}
@@ -265,6 +267,12 @@ footer .wrap{display:block}
 .soc-i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:.8rem;text-decoration:none;transition:all .15s}
 .soc-i:hover{color:var(--accent-ink);background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:transparent;transform:translateY(-2px)}
 .legal{margin-top:1.4rem}
+.nav-links{position:relative}
+.menu-panel{position:absolute;right:0;top:calc(100% + 10px);z-index:70;width:min(280px,calc(100vw - 32px));padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
+.menu-panel[hidden]{display:none}
+.menu-panel a{display:block;padding:10px 12px;border-radius:8px;color:var(--text);font-size:.86rem;font-weight:600;text-decoration:none}
+.menu-panel a:hover{background:var(--surface-2);color:var(--accent)}
+.menu-label{padding:8px 12px 4px;color:var(--muted);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 </style>
 </head>
 <body class="loading">
@@ -278,6 +286,18 @@ footer .wrap{display:block}
   <div class="nav-links">
     <a class="btn hide-sm" href="#drive"><i class="fa-brands fa-google-drive"></i> Live folders</a>
     <a class="btn hide-sm" href="#materials"><i class="fa-solid fa-book-open"></i> Materials</a>
+    <button class="btn icon" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="menuPanel"><i class="fa-solid fa-bars"></i></button>
+    <div class="menu-panel" id="menuPanel" hidden>
+      <div class="menu-label">Student Manager</div>
+      <a href="hub/index.html#home">Home dashboard</a>
+      <a href="hub/index.html#notices">Important notices</a>
+      <a href="hub/index.html#routine">Class routine</a>
+      <a href="hub/index.html#deadlines">Deadlines &amp; exams</a>
+      <a href="hub/index.html#resources">Resources</a>
+      <a href="hub/index.html#members">People</a>
+      <div class="menu-label">Study materials</div>
+      <a href="index.html?course=all">Browse all courses</a>
+    </div>
     <div class="swatches" role="group" aria-label="Accent color"><button class="sw" data-acc="ocean" style="--a:#7dd3fc;--b:#a5b4fc" aria-label="Ocean color"></button><button class="sw" data-acc="emerald" style="--a:#6ee7b7;--b:#67e8f9" aria-label="Emerald color"></button><button class="sw" data-acc="violet" style="--a:#c4b5fd;--b:#f0abfc" aria-label="Violet color"></button><button class="sw" data-acc="sunset" style="--a:#fdba74;--b:#fda4af" aria-label="Sunset color"></button><button class="sw" data-acc="black" style="--a:#111827;--b:#000000" aria-label="Black color"></button></div>
     <button class="btn icon" id="theme" aria-label="Toggle light and dark theme"><i class="fa-solid fa-moon"></i></button>
   </div>
@@ -391,7 +411,8 @@ const zipGo=id=>{const fr=document.createElement('iframe');fr.style.display='non
 // AUTO-SYNC: paste a Google Drive API key to read folders and files live from Drive (add/delete/rename updates the page by itself).
 const DRIVE_API_KEY="AIzaSyAvO28NMn5eW9-w1pLoNEe519Rad-zRy7I";
 const fmatch=(f,l)=>f.path?f.path.includes(l):f.category===l||f.name.startsWith(l)||(l==="Reference Books"&&f.category==="Book")||(l==="Practice PDF"&&f.category==="Practice");
-const state={nav:{},sub:{},course:'all',type:'all',q:'',view:'list',sort:'def',layout:'cards',folder:folderMap.all[0].id};
+const requestedCourse=new URLSearchParams(location.search).get('course');
+const state={nav:{},sub:{},course:coursesData.some(c=>c.code===requestedCourse)?requestedCourse:'all',type:'all',q:'',view:'list',sort:'def',layout:'cards',folder:folderMap.all[0].id};
 const kindOf=f=>{const c=f.icon.split(' ')[1]||'';return c.replace('icon-','')};
 const typeOf=f=>/book/i.test(f.category)||/book/i.test((f.path||[]).join(' '))||(!f.path&&/book/.test(f.icon))?'Books':/PPT/.test(f.type)?'Slides':/Practice|Quiz|Ques/i.test(f.category)?'Practice':'Documents';
 let allFiles,types;
@@ -474,7 +495,7 @@ function render(){
   });
   $('count').textContent=total+(total===1?' file':' files');
   $('out').innerHTML=total?html:`<div class="empty"><i class="fa-regular fa-folder-open"></i><b>No files match${q?` “${esc(q)}”`:''}</b>Try a shorter keyword, or clear the filters.<br><br><button class="btn" id="reset">Clear filters</button></div>`;
-  const r=$('reset');if(r)r.onclick=()=>{state.q='';state.type='all';state.course='all';$('q').value='';$('typeSel').value='all';buildRails();buildFolders();render()};
+  const r=$('reset');if(r)r.onclick=()=>{state.q='';state.type='all';if(!requestedCourse)state.course='all';$('q').value='';$('typeSel').value='all';buildRails();buildFolders();render()};
 }
 const fid=u=>(u.match(/\/d\/([^/]+)/)||[])[1];
 function dl(files,label){
@@ -486,9 +507,20 @@ function dl(files,label){
     fr.src='https://drive.google.com/uc?export=download&id='+fid(f.url);document.body.appendChild(fr);
     setTimeout(()=>fr.remove(),90000);toast(`Downloading ${i} of ${files.length}`);setTimeout(next,1500)})();
 }
-$('dlAll').onclick=()=>zipId('all')?zipGo(zipId('all')):dl(allFiles,'69_G Study Material');
+$('dlAll').onclick=()=>{const files=state.course==='all'?allFiles:coursesData.find(c=>c.code===state.course).files;dl(files,'69_G Study Material')};
 if(zipId('all'))$('dlAll').innerHTML='<i class="fa-solid fa-file-zipper"></i> Download ZIP';
 $('featMeta').textContent=`${allFiles.length} files across ${coursesData.length} courses`;
+const coursePage=coursesData.find(c=>c.code===requestedCourse);
+if(coursePage){
+  document.title=coursePage.title+' | Student Manager';
+  document.querySelector('meta[name="description"]').content=coursePage.title+' course materials for Section 69_G.';
+  document.querySelector('.hero h1').innerHTML='Materials for <em>'+esc(coursePage.title)+'</em>';
+  document.querySelector('.hero p').textContent='Browse slides, notes, books, lab files, and other materials for '+coursePage.code+'.';
+  document.querySelector('.hero .cta').hidden=true;
+  $('overview').hidden=true;$('stats').hidden=true;$('courseRail').hidden=true;
+  $('top-folder').hidden=true;
+  $('materials').querySelector('h2').childNodes[0].textContent=coursePage.title+' materials';
+}
 $('out').onclick=e=>{
   const nv=e.target.closest('[data-nav]');
   if(nv){const [code,id]=nv.dataset.nav.split('|');(state.nav[code]=state.nav[code]||[]).push(id);render();return}
@@ -522,6 +554,9 @@ let sa=null;try{sa=localStorage.getItem('acc69g')}catch(e){}
 setAccent(sa||'emerald');
 document.querySelector('.swatches').onclick=e=>{const b=e.target.closest('[data-acc]');if(b)setAccent(b.dataset.acc)};
 $('theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('menuToggle').onclick=()=>{const menu=$('menuPanel');menu.hidden=!menu.hidden;$('menuToggle').setAttribute('aria-expanded',String(!menu.hidden))};
+document.addEventListener('click',e=>{if(!e.target.closest('#menuPanel,#menuToggle')){$('menuPanel').hidden=true;$('menuToggle').setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('menuPanel').hidden=true;$('menuToggle').setAttribute('aria-expanded','false')}});
 
 $('sort').onchange=e=>{state.sort=e.target.value;render()};
 [['vCards','cards'],['vList','list']].forEach(([id,l])=>$(id).onclick=()=>{state.layout=l;$('vCards').classList.toggle('on',l==='cards');$('vList').classList.toggle('on',l==='list');render()});

@@ -49,6 +49,7 @@
         }
       }
       * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
       html { scroll-behavior: smooth; }
       body {
         margin: 0;
@@ -70,6 +71,7 @@
         color: #eaf4ee;
         margin: 0 -16px;
         padding: 28px 16px 22px;
+        position: relative;
       }
       .hero-inner { max-width: 1060px; margin: 0 auto; }
       .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -102,6 +104,26 @@
       @media (prefers-reduced-motion: reduce) { .refresh-btn.loading .spin { animation: none; } html { scroll-behavior: auto; } }
       .hero-meta { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: #a9cbb9; }
       .hero-meta .today { font-family: "IBM Plex Mono", monospace; color: #eaf4ee; }
+      .hero-actions { display: flex; gap: 8px; align-items: center; }
+      .menu-btn {
+        appearance: none; border: 1px solid rgba(234,244,238,.35); background: rgba(234,244,238,.08);
+        color: #eaf4ee; font: 600 13px "Public Sans", sans-serif; border-radius: 8px;
+        padding: 8px 12px; cursor: pointer; min-height: 36px;
+      }
+      .menu-btn:hover { background: rgba(234,244,238,.16); }
+      .menu-panel {
+        position: fixed; right: max(16px, calc((100vw - 1060px) / 2)); top: 76px; z-index: 40;
+        width: min(280px, calc(100vw - 32px)); padding: 8px; border-radius: 12px;
+        background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+      }
+      .menu-panel[hidden], [data-page][hidden] { display: none !important; }
+      .menu-panel button, .menu-panel a {
+        display: block; width: 100%; padding: 10px 12px; border: 0; border-radius: 8px;
+        background: transparent; color: var(--ink); font: 600 14px "Public Sans", sans-serif;
+        text-align: left; text-decoration: none; cursor: pointer;
+      }
+      .menu-panel button:hover, .menu-panel a:hover { background: var(--surface-2); color: var(--green); }
+      .menu-label { padding: 8px 12px 4px; color: var(--ink-3); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
 
       /* ---------- Up next strip ---------- */
       .upnext {
@@ -133,6 +155,24 @@
       }
       .upnext-card .count.hot { background: var(--red-soft); color: var(--red); }
       .upnext-card .count.warm { background: var(--amber-soft); color: var(--amber); }
+      .home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 12px; }
+      .course-card {
+        display: flex; flex-direction: column; gap: 8px; min-height: 168px; padding: 18px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        box-shadow: var(--shadow); color: inherit; text-decoration: none; transition: transform .15s, border-color .15s;
+      }
+      .course-card:hover { transform: translateY(-2px); border-color: var(--green); }
+      .course-card .code { color: var(--green); font: 600 12px "IBM Plex Mono", monospace; }
+      .course-card h3 { font: 700 17px "Archivo", sans-serif; margin: 0; }
+      .course-card p { color: var(--ink-2); font-size: 13.5px; margin: 0; }
+      .course-card .open-course { margin-top: auto; color: var(--green); font-size: 13px; font-weight: 700; }
+      .home-notices { margin-top: 28px; }
+      .view-all { color: var(--green); font-size: 13px; font-weight: 700; text-decoration: none; }
+      .view-all:hover { text-decoration: underline; }
+      .notice-preview { display: grid; gap: 8px; }
+      .notice-preview .notice { padding: 11px 13px; grid-template-columns: 56px 1fr; }
+      .view-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 30px 0 12px; }
+      .view-title h2 { font: 700 23px "Archivo", sans-serif; margin: 0; }
 
       /* ---------- Section nav ---------- */
       nav.chips {
@@ -298,56 +338,82 @@
               <h1>Student Manager Hub</h1>
               <p class="sub"><b>DIU CSE · Batch 251 · Section 69_G</b> — notices, routine, deadlines, resources and members in one place.</p>
             </div>
-            <button class="refresh-btn" id="refreshBtn" type="button"><span class="spin" aria-hidden="true">↻</span> Refresh</button>
+            <div class="hero-actions">
+              <button class="refresh-btn" id="refreshBtn" type="button"><span class="spin" aria-hidden="true">↻</span> Refresh</button>
+              <button class="menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Open navigation menu">☰ Menu</button>
+            </div>
           </div>
           <div class="hero-meta">
             <span>Today: <span class="today" id="todayLabel">—</span></span>
             <span id="updatedLabel">Loading data from the section Sheet…</span>
           </div>
         </div>
+        <nav class="menu-panel" id="menuPanel" aria-label="Main menu" hidden>
+          <div class="menu-label">Pages</div>
+          <button type="button" data-page-link="home">Home</button>
+          <button type="button" data-page-link="notices">Important notices</button>
+          <button type="button" data-page-link="routine">Class routine</button>
+          <button type="button" data-page-link="deadlines">Deadlines &amp; exams</button>
+          <button type="button" data-page-link="resources">Resources</button>
+          <button type="button" data-page-link="members">People</button>
+          <div class="menu-label">Courses</div>
+          <a href="../index.html?course=CSE223">CSE223 · Digital Logic Design</a>
+          <a href="../index.html?course=CSE225">CSE225 · Data Communication</a>
+          <a href="../index.html?course=CSE227">CSE227 · Systems Analysis and Design</a>
+          <a href="../index.html?course=CSE228">CSE228 · Theory of Computation</a>
+          <a href="../index.html?course=CSE224">CSE224 · Digital Logic Design Lab</a>
+        </nav>
       </header>
 
-      <div class="upnext" id="upnext" hidden>
-        <div class="upnext-card" id="nextClassCard"></div>
-        <div class="upnext-card" id="nextDeadlineCard"></div>
-      </div>
+      <main id="homePage" data-page="home">
+        <div class="upnext" id="upnext" hidden>
+          <div class="upnext-card" id="nextClassCard"></div>
+          <div class="upnext-card" id="nextDeadlineCard"></div>
+        </div>
+        <section>
+          <div class="view-title"><h2>Your courses</h2><span class="hint">Choose a course to see only its materials</span></div>
+          <div class="home-grid">
+            <a class="course-card" href="../index.html?course=CSE223"><span class="code">CSE223</span><h3>Digital Logic Design</h3><p>Logic systems, Boolean algebra, gates, and course resources.</p><span class="open-course">View course materials →</span></a>
+            <a class="course-card" href="../index.html?course=CSE225"><span class="code">CSE225</span><h3>Data Communication</h3><p>Network fundamentals, data transmission, slides, and reference books.</p><span class="open-course">View course materials →</span></a>
+            <a class="course-card" href="../index.html?course=CSE227"><span class="code">CSE227</span><h3>Systems Analysis and Design</h3><p>Systems development, information gathering, DFDs, and practice materials.</p><span class="open-course">View course materials →</span></a>
+            <a class="course-card" href="../index.html?course=CSE228"><span class="code">CSE228</span><h3>Theory of Computation</h3><p>Automata, formal languages, practice sheets, and course references.</p><span class="open-course">View course materials →</span></a>
+            <a class="course-card" href="../index.html?course=CSE224"><span class="code">CSE224</span><h3>Digital Logic Design Lab</h3><p>Lab manual, experiments, and lab report resources.</p><span class="open-course">View course materials →</span></a>
+          </div>
+        </section>
+        <section class="home-notices">
+          <div class="sec-head"><h2>Important notices</h2><a class="view-all" href="#notices">View all</a></div>
+          <div id="noticePreview"><div class="skeleton"><div class="skel"></div><div class="skel"></div></div></div>
+        </section>
+      </main>
 
-      <nav class="chips" aria-label="Sections">
-        <a href="#notices">Notices</a>
-        <a href="#routine">Routine</a>
-        <a href="#deadlines">Deadlines</a>
-        <a href="#resources">Resources</a>
-        <a href="#members">Members</a>
-      </nav>
-
-      <section id="notices">
+      <section id="notices" data-page="notices" hidden>
         <div class="sec-head"><h2>Notice Board</h2><span class="hint" id="noticeCount"></span></div>
         <div id="noticeBody"><div class="skeleton"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
       </section>
 
-      <section id="routine">
+      <section id="routine" data-page="routine" hidden>
         <div class="sec-head"><h2>Class Routine</h2><span class="hint">Weekly schedule</span></div>
         <div id="routineBody"><div class="skeleton"><div class="skel"></div><div class="skel"></div></div></div>
       </section>
 
-      <section id="deadlines">
+      <section id="deadlines" data-page="deadlines" hidden>
         <div class="sec-head"><h2>Deadlines &amp; Exams</h2><span class="hint" id="deadlineCount"></span></div>
         <div id="deadlineBody"><div class="skeleton"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
       </section>
 
-      <section id="resources">
+      <section id="resources" data-page="resources" hidden>
         <div class="sec-head"><h2>Resource Library</h2><span class="hint" id="resourceCount"></span></div>
         <div class="portal-card">
           <div class="portal-text">
             <h3>All Study Materials</h3>
             <p>The full materials library for every course — browse all slides, notes and files in one place, with search.</p>
           </div>
-          <a class="portal-btn" href="../index.html" target="_blank" rel="noopener">Open All Study Materials ↗</a>
+          <a class="portal-btn" href="../index.html?course=all">Open All Study Materials ↗</a>
         </div>
         <div id="resourceBody"><div class="skeleton"><div class="skel"></div><div class="skel"></div></div></div>
       </section>
 
-      <section id="members">
+      <section id="members" data-page="members" hidden>
         <div class="sec-head"><h2>People</h2><span class="hint" id="memberCount"></span></div>
         <div id="memberBody"><div class="skeleton"><div class="skel"></div><div class="skel"></div></div></div>
       </section>
@@ -439,20 +505,28 @@
       function renderNotices() {
         var body = document.getElementById("noticeBody");
         var rows = state.Notices;
-        if (!rows) { body.innerHTML = errorBox("Notices"); return; }
+        var preview = document.getElementById("noticePreview");
+        if (!rows) { body.innerHTML = errorBox("Notices"); preview.innerHTML = errorBox("Notices"); return; }
         document.getElementById("noticeCount").textContent = rows.length + (rows.length === 1 ? " notice" : " notices");
-        if (!rows.length) { body.innerHTML = emptyBox("No notices yet. Add a row to the Notices tab of the Sheet."); return; }
+        if (!rows.length) {
+          body.innerHTML = emptyBox("No notices yet. Add a row to the Notices tab of the Sheet.");
+          preview.innerHTML = emptyBox("No important notices right now.");
+          return;
+        }
         var sorted = rows.slice().sort(function (a, b) {
           var da = parseDate(a.Date), db = parseDate(b.Date);
           if (da && db) return db - da;
           return 0;
         });
-        body.innerHTML = '<div class="notice-list">' + sorted.map(function (n) {
+        function noticeMarkup(n) {
           var d = parseDate(n.Date);
           var dateHtml = d ? (d.getDate() + "<br>" + MONTHS[d.getMonth()]) : esc(n.Date || "—");
           return '<article class="notice"><div class="date">' + dateHtml + '</div>' +
             '<div><h3>' + esc(n.Title) + '</h3><p>' + esc(n.Details) + '</p></div></article>';
-        }).join("") + "</div>";
+        }
+        body.innerHTML = '<div class="notice-list">' + sorted.map(noticeMarkup).join("") + "</div>";
+        preview.innerHTML = '<div class="notice-preview">' +
+          sorted.slice(0, 3).map(noticeMarkup).join("") + '</div>';
       }
 
       function renderRoutine() {
@@ -603,6 +677,23 @@
         renderNotices(); renderRoutine(); renderDeadlines(); renderResources(); renderMembers(); renderUpNext();
       }
 
+      function showPage(page, updateHash) {
+        var known = ["home", "notices", "routine", "deadlines", "resources", "members"];
+        if (known.indexOf(page) < 0) page = "home";
+        document.querySelectorAll("[data-page]").forEach(function (view) {
+          view.hidden = view.dataset.page !== page;
+        });
+        var menu = document.getElementById("menuPanel");
+        var toggle = document.getElementById("menuToggle");
+        menu.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+        if (updateHash) {
+          var hash = page === "home" ? "" : "#" + page;
+          if (location.hash !== hash) history.pushState(null, "", location.pathname + location.search + hash);
+        }
+        window.scrollTo(0, 0);
+      }
+
       var loading = false;
       var lastOkTime = null;
 
@@ -647,6 +738,20 @@
         document.getElementById("todayLabel").textContent =
           dayNames[now.getDay()] + ", " + fmtDate(now);
         document.getElementById("refreshBtn").addEventListener("click", loadAll);
+        document.getElementById("menuToggle").addEventListener("click", function () {
+          var menu = document.getElementById("menuPanel");
+          menu.hidden = !menu.hidden;
+          this.setAttribute("aria-expanded", String(!menu.hidden));
+        });
+        document.querySelectorAll("[data-page-link]").forEach(function (link) {
+          link.addEventListener("click", function () {
+            showPage(this.dataset.pageLink, true);
+          });
+        });
+        window.addEventListener("hashchange", function () {
+          showPage(location.hash.slice(1) || "home", false);
+        });
+        showPage(location.hash.slice(1) || "home", false);
         loadAll();
         // Re-read the Sheet every 5 minutes so edits appear without a reload.
         setInterval(loadAll, 5 * 60 * 1000);
